@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wien &amp; KlimaTicket</string>
+    <string name="widget_label">Wiener Linien &amp; KlimaTicket</string>
+    <string name="widget_description">Zeigt deine Wiener Linien Jahreskarte &amp; dein KlimaTicket Ö im ÖBB-Stil direkt am Pixel Homescreen mit 1-Tap-Wechsel und QR/Aztec-Code.</string>
+</resources>

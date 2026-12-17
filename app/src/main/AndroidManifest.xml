@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Allow checking & launching official WienMobil, ÖBB, and WESTbahn apps + deep links -->
+    <queries>
+        <package android:name="at.wienerlinien.wienmobillab" />
+        <package android:name="at.oebb.ts" />
+        <package android:name="at.westbahn.app" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="wienmobil" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="oebb" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="westbahn" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WienTicketWidget">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Full-screen high-brightness inspection mode launched directly from the widget -->
+        <activity
+            android:name=".ui.TicketInspectionActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.WienTicketWidget" />
+
+        <!-- Pixel 10 Widget Configuration Activity (pick initial card per widget instance) -->
+        <activity
+            android:name=".widget.WidgetConfigActivity"
+            android:exported="true"
+            android:theme="@style/Theme.WienTicketWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- ÖBB-style Wiener Linien & KlimaTicket Homescreen Widget -->
+        <receiver
+            android:name=".widget.TicketWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="at.wien.ticketwidget.ACTION_SWITCH_TICKET" />
+                <action android:name="at.wien.ticketwidget.ACTION_LAUNCH_OFFICIAL_APP" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ticket_widget_info" />
+        </receiver>
+    </application>
+</manifest>
